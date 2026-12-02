@@ -91,9 +91,10 @@ const {
  *                 example: Experienced agricultural operations lead.
  *               detailedIntro:
  *                 type: string
- *                 example: Jane has over 10 years of experience managing sustainable farms.
+ *                 example: cloud has over 10 years of experience managing sustainable farms.
  *               image:
  *                 type: string
+ *                 format: binary
  *                 example: https://example.com
  *     responses:
  *       201:
@@ -204,8 +205,9 @@ router.get("/:id", getStaffById);
  *                 type: string
  *               detailedIntro:
  *                 type: string
- *               imageUrl:
+ *               image:
  *                 type: string
+ *                 format: binary
  *     responses:
  *       200:
  *         description: Staff updated successfully
