@@ -224,7 +224,7 @@ router.get("/:id", getStaffById);
  *       500:
  *         description: Server error
  */
-router.put("/:id", uploadProfilePic.single("image"), updateStaff);
+router.put("/:id", auth, uploadProfilePic.single("image"), updateStaff);
 
 /**
  * @swagger
