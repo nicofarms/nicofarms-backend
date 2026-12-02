@@ -92,7 +92,7 @@ const {
  *               detailedIntro:
  *                 type: string
  *                 example: Jane has over 10 years of experience managing sustainable farms.
- *               imageUrl:
+ *               image:
  *                 type: string
  *                 example: https://example.com
  *     responses:
@@ -224,7 +224,7 @@ router.get("/:id", getStaffById);
  *       500:
  *         description: Server error
  */
-router.put("/:id", auth, uploadProfilePic.single("image"), updateStaff);
+router.put("/:id", uploadProfilePic.single("image"), updateStaff);
 
 /**
  * @swagger

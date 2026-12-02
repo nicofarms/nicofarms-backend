@@ -1,5 +1,5 @@
 const staffModel = require('../models/staffModel');
-const cloudinary = require('cloudinary').v2;
+const cloudinary = require('../config/cloudinary');
 const fs = require('fs');
 
 exports.createStaff = async (req, res) => {
@@ -11,13 +11,16 @@ exports.createStaff = async (req, res) => {
             return res.status(400).json({ message: "Staff with this name already exists" });
         }
 
-        let imageUrl;
+        let imageUrl = null;
         if (req.file) {
             const result = await cloudinary.uploader.upload(req.file.path, {
                 folder: "staff",
             });
             imageUrl = result.secure_url;
-            fs.unlinkSync(req.file.path); // Remove local temp file after Cloudinary upload
+            fs.unlinkSync(req.file.path, (err) => {
+                if (err) console.error("Error removing file", err);
+            })
+      
         }
         const newStaff = new staffModel({ name, office, briefIntro, detailedIntro, imageUrl });
         await newStaff.save();
@@ -49,8 +52,7 @@ exports.getStaffById = async (req, res) => {
         }
         res.status(200).json({ success: true, staff });
     } catch (error) {
-        console.error("Error fetching staff by ID:", error);
-        res.status(500).json({ message: "Server error" });
+        res.status(500).json({ message: `Server error: ${error.message}` });
     }
 };
 
@@ -82,7 +84,7 @@ exports.updateStaff = async (req, res) => {
             fs.unlinkSync(req.file.path);
         }
         console.error("Error updating staff:", error);
-        res.status(500).json({ message: "Server error" });
+        res.status(500).json({ message: `Server error: ${error.message}` });
     }
 }
 
@@ -92,6 +94,14 @@ exports.deleteStaffById = async (req, res) => {
         if (!staff) {
             return res.status(404).json({ message: "Staff not found" });
         }
+         if (staff.imageUrl) {
+      try {
+        const publicId = staff.imageUrl.split("/").pop().split(".")[0];
+        await cloudinary.uploader.destroy(`staff/${publicId}`);
+      } catch (err) {
+        console.error("Cloudinary deletion failed:", err.message);
+      }
+    }
         await staffModel.deleteOne({ _id: req.params.id });
         res.status(200).json({ message: "Staff deleted successfully" });
     } catch (error) {

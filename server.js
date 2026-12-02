@@ -19,6 +19,7 @@ const corsOptions = {
 app.use(cors(corsOptions));
 app.use(express.json());
 
+
 const swaggerSpec = swaggerJsdoc({
   definition: {
     openapi: "3.0.0",
