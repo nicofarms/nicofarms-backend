@@ -33,7 +33,7 @@ const swaggerSpec = swaggerJsdoc({
         description: "Live server",
       },
       {
-        url: `http://localhost:${process.env.PORT || 2043}`,
+        url: `http://localhost:${process.env.PORT || 2043}/api`,
         description: "Local server",
       },
     ],

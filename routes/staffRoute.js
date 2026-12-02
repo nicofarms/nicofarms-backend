@@ -48,11 +48,11 @@ const {
  *           description: A detailed introduction of the staff member
  *           default: ""
  *           example: Jane has over 10 years of experience managing sustainable crop and livestock farms.
- *         imageUrl:
+ *         image:
  *           type: string
- *           description: URL of the staff member's image
+ *           format: binary
+ *           description: image of the staff member's
  *           default: ""
- *           example: https://example.com
  *         createdAt:
  *           type: string
  *           format: date-time
@@ -95,7 +95,6 @@ const {
  *               image:
  *                 type: string
  *                 format: binary
- *                 example: https://example.com
  *     responses:
  *       201:
  *         description: Staff created successfully
