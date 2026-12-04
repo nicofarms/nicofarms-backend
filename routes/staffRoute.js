@@ -18,53 +18,6 @@ const {
 
 /**
  * @swagger
- * components:
- *   schemas:
- *     Staff:
- *       type: object
- *       required:
- *         - name
- *       properties:
- *         _id:
- *           type: string
- *           description: Auto-generated MongoDB ID
- *           example: 65a1b2c3d4e5f6a7b8c9d0e1
- *         name:
- *           type: string
- *           description: Name of the staff member
- *           example: Jane Doe
- *         office:
- *           type: string
- *           description: Office or position of the staff member
- *           default: staff
- *           example: Farm Manager
- *         briefIntro:
- *           type: string
- *           description: A brief introduction of the staff member
- *           default: ""
- *           example: Experienced agricultural operations lead.
- *         detailedIntro:
- *           type: string
- *           description: A detailed introduction of the staff member
- *           default: ""
- *           example: Jane has over 10 years of experience managing sustainable crop and livestock farms.
- *         image:
- *           type: string
- *           format: binary
- *           description: image of the staff member's
- *           default: ""
- *         createdAt:
- *           type: string
- *           format: date-time
- *           description: Timestamp of when the staff member was created
- *         updatedAt:
- *           type: string
- *           format: date-time
- *           description: Timestamp of when the staff member was last updated
- */
-
-/**
- * @swagger
  * /staff:
  *   post:
  *     summary: Create a new staff member
